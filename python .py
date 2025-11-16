@@ -21,3 +21,8 @@ plt.xlabel('Actual Values')
 plt.ylabel('Predicted Values')
 plt.title('Actual vs Predicted Values')
 plt.show()
+data = pd.read_csv('data.csv')  # Load your dataset
+X = data[['feature1', 'feature2']]  # Features
+y = data['target']  # Target variable
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+model = LinearRegression()
